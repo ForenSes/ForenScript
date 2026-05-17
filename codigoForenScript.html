@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForenScript — Documentología & Grafología Forense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=IBM+Plex+Mono:wght@300;400;500&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1117;
+    --ink-light: #2a2d3a;
+    --paper: #f5f0e8;
+    --paper-warm: #ede8dc;
+    --paper-aged: #d9d0be;
+    --gold: #b8963e;
+    --gold-light: #d4af6a;
+    --gold-pale: #f0e4c0;
+    --crimson: #8b1a1a;
+    --crimson-light: #c0392b;
+    --teal-forensic: #1a4a4a;
+    --teal-light: #2d7a7a;
+    --teal-pale: #a8d5d5;
+    --grid-color: rgba(184, 150, 62, 0.12);
+    --border: rgba(184, 150, 62, 0.3);
+    --border-strong: rgba(184, 150, 62, 0.6);
+    --shadow: 0 4px 24px rgba(15,17,23,0.12), 0 1px 4px rgba(15,17,23,0.08);
+    --radius: 2px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Spectral', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 16px;
+    background-image:
+      repeating-linear-gradient(0deg, var(--grid-color) 0px, transparent 1px, transparent 28px, var(--grid-color) 28px, var(--grid-color) 29px),
+      repeating-linear-gradient(90deg, var(--grid-color) 0px, transparent 1px, transparent 28px, var(--grid-color) 28px, var(--grid-color) 29px);
+    background-size: 29px 29px;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    border-bottom: 2px solid var(--gold);
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 2rem;
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem; color: var(--gold);
+  }
+  nav { display: flex; gap: 2rem; align-items: center; }
+  nav a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem; font-weight: 400;
+    color: var(--paper-aged);
+    text-decoration: none; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--ink) !important;
+    padding: 6px 16px;
+    font-weight: 500;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 92vh;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 2rem;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 50%, rgba(184,150,62,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-decor {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 45%;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0.15;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--teal-forensic);
+    white-space: pre;
+    line-height: 1.4;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    position: relative; z-index: 1;
+  }
+  .hero-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700; line-height: 1.1;
+    color: var(--ink);
+    max-width: 680px;
+    margin-bottom: 1.5rem;
+  }
+  h1 em {
+    font-style: italic; color: var(--teal-forensic);
+  }
+  .hero-subtitle {
+    font-size: 1.1rem; font-weight: 300;
+    color: var(--ink-light); max-width: 520px;
+    margin-bottom: 2.5rem;
+    font-family: 'Spectral', serif;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem; letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--ink); color: var(--gold);
+    border: 1.5px solid var(--ink);
+    padding: 14px 28px; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: all 0.2s; border-radius: var(--radius);
+  }
+  .btn-primary:hover { background: var(--teal-forensic); border-color: var(--teal-forensic); color: var(--paper); }
+  .btn-secondary {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem; letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: transparent; color: var(--ink);
+    border: 1.5px solid var(--border-strong);
+    padding: 14px 28px; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: all 0.2s; border-radius: var(--radius);
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--teal-forensic);
+  }
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-light);
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-tag::after { content: ''; flex: 1; height: 1px; background: var(--border); max-width: 60px; }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 600; color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .section-lead {
+    font-size: 1.05rem; font-weight: 300;
+    color: var(--ink-light); max-width: 600px;
+    margin-bottom: 3rem;
+  }
+
+  /* FUNDAMENTOS */
+  #fundamentos { background: var(--ink); }
+  #fundamentos .section-tag { color: var(--gold); }
+  #fundamentos h2 { color: var(--paper); }
+  #fundamentos .section-lead { color: var(--paper-aged); }
+  .concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: var(--border-strong);
+    border: 1.5px solid var(--border-strong);
+  }
+  .concept-card {
+    background: var(--ink-light);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .concept-card:hover { background: var(--teal-forensic); }
+  .concept-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.15em;
+    color: var(--gold); margin-bottom: 0.75rem;
+    display: block;
+  }
+  .concept-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--paper);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+  .concept-text {
+    font-size: 0.9rem; color: var(--paper-aged);
+    font-family: 'Spectral', serif; font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ELEMENTOS GRAFOLÓGICOS */
+  #elementos { background: var(--paper-warm); }
+  .elements-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .element-item {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .element-icon {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.5rem; color: var(--teal-forensic);
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+  }
+  .element-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 600;
+    color: var(--ink); margin-bottom: 0.4rem;
+  }
+  .element-desc {
+    font-size: 0.85rem; color: var(--ink-light);
+    font-family: 'Spectral', serif; font-weight: 300;
+  }
+
+  /* PROCESO */
+  #proceso { background: var(--paper); }
+  .process-steps {
+    display: flex; gap: 0; position: relative;
+  }
+  .process-steps::before {
+    content: ''; position: absolute;
+    top: 28px; left: 28px; right: 28px;
+    height: 1px; background: var(--border-strong);
+  }
+  .process-steps { flex-wrap: wrap; gap: 2rem; }
+  .process-step {
+    flex: 1; min-width: 180px;
+    text-align: center; padding-top: 0.5rem;
+  }
+  .step-num {
+    width: 56px; height: 56px;
+    background: var(--ink); color: var(--gold);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem; font-weight: 500;
+    margin: 0 auto 1rem;
+    position: relative; z-index: 1;
+  }
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 600;
+    color: var(--ink); margin-bottom: 0.4rem;
+  }
+  .step-desc {
+    font-size: 0.82rem; color: var(--ink-light);
+    font-family: 'Spectral', serif;
+  }
+
+  /* COTEJO TOOL */
+  #cotejo {
+    background: var(--ink);
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+  }
+  #cotejo .section-tag { color: var(--gold); }
+  #cotejo h2 { color: var(--paper); }
+  #cotejo .section-lead { color: var(--paper-aged); }
+
+  .cotejo-tool {
+    background: var(--ink-light);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .tool-header {
+    background: rgba(184,150,62,0.1);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .tool-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .tool-badge {
+    background: var(--teal-forensic);
+    color: var(--teal-pale);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.08em;
+    padding: 3px 10px; border-radius: 100px;
+    text-transform: uppercase;
+  }
+  .tool-body { padding: 2rem; }
+
+  /* Upload zones */
+  .upload-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; margin-bottom: 1.5rem;
+  }
+  .upload-zone {
+    border: 1.5px dashed var(--border-strong);
+    border-radius: var(--radius);
+    padding: 2rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    min-height: 220px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.02);
+  }
+  .upload-zone:hover, .upload-zone.drag-over {
+    border-color: var(--gold);
+    background: rgba(184,150,62,0.06);
+  }
+  .upload-zone.has-image {
+    border-style: solid;
+    border-color: var(--teal-light);
+    background: rgba(45,122,122,0.08);
+  }
+  .upload-zone input[type=file] {
+    position: absolute; inset: 0;
+    opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+  .zone-icon {
+    font-size: 2rem; margin-bottom: 0.75rem;
+    opacity: 0.5;
+  }
+  .zone-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+  .zone-label.dubitada { color: var(--crimson-light); }
+  .zone-label.indubitada { color: var(--teal-light); }
+  .zone-type {
+    font-family: 'Spectral', serif; font-size: 0.82rem;
+    color: var(--paper-aged); margin-bottom: 0.75rem;
+  }
+  .zone-hint {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem; color: rgba(255,255,255,0.25);
+    letter-spacing: 0.05em;
+  }
+  .zone-preview {
+    width: 100%; height: 100%;
+    object-fit: contain; border-radius: 2px;
+    display: none; max-height: 180px;
+  }
+  .zone-preview.visible { display: block; }
+  .zone-filename {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem; color: var(--teal-pale);
+    margin-top: 0.5rem; display: none;
+  }
+  .zone-filename.visible { display: block; }
+
+  /* Options */
+  .cotejo-options {
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .option-group { flex: 1; min-width: 200px; }
+  .option-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.5rem; display: block;
+  }
+  .checkbox-list { display: flex; flex-direction: column; gap: 0.4rem; }
+  .check-item {
+    display: flex; align-items: center; gap: 8px;
+    cursor: pointer;
+  }
+  .check-item input[type=checkbox] {
+    accent-color: var(--gold);
+    width: 14px; height: 14px; cursor: pointer;
+  }
+  .check-item span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; color: var(--paper-aged);
+    letter-spacing: 0.04em;
+  }
+  select.cotejo-select {
+    background: var(--ink); color: var(--paper);
+    border: 1px solid var(--border-strong);
+    padding: 6px 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    border-radius: var(--radius);
+    width: 100%;
+    cursor: pointer;
+  }
+
+  /* Analyze button */
+  .analyze-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--ink);
+    border: none; cursor: pointer;
+    padding: 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem; letter-spacing: 0.12em;
+    text-transform: uppercase; font-weight: 500;
+    transition: all 0.2s;
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+  .analyze-btn:hover:not(:disabled) { background: var(--gold-light); }
+  .analyze-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Results */
+  .results-panel {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: none;
+  }
+  .results-panel.visible { display: block; }
+  .results-header {
+    background: rgba(26,74,74,0.5);
+    border-bottom: 1px solid var(--border);
+    padding: 0.85rem 1.25rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .results-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--teal-pale);
+  }
+  .verdict-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    padding: 4px 14px; border-radius: 100px;
+    text-transform: uppercase; font-weight: 500;
+  }
+  .verdict-positivo { background: rgba(26,74,74,0.8); color: var(--teal-pale); border: 1px solid var(--teal-light); }
+  .verdict-negativo { background: rgba(139,26,26,0.8); color: #f4a0a0; border: 1px solid var(--crimson); }
+  .verdict-probable { background: rgba(184,150,62,0.2); color: var(--gold-light); border: 1px solid var(--gold); }
+
+  .results-body { padding: 1.5rem; }
+
+  .result-section { margin-bottom: 1.5rem; }
+  .result-section-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .score-row {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .score-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem; color: var(--paper-aged);
+    min-width: 160px;
+  }
+  .score-bar-track {
+    flex: 1; height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 100px; overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%; border-radius: 100px;
+    transition: width 1s ease;
+  }
+  .score-val {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem; color: var(--paper);
+    min-width: 36px; text-align: right;
+  }
+
+  .narrative-text {
+    font-family: 'Spectral', serif;
+    font-size: 0.9rem; font-weight: 300;
+    color: var(--paper-aged); line-height: 1.8;
+  }
+  .highlight-text {
+    background: rgba(184,150,62,0.15);
+    border-left: 2px solid var(--gold);
+    padding: 0.75rem 1rem;
+    font-family: 'Spectral', serif;
+    font-size: 0.88rem; color: var(--paper);
+    line-height: 1.7;
+    margin-top: 1rem; border-radius: 0 2px 2px 0;
+  }
+
+  .overall-score {
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    padding: 2rem;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  .score-circle {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    margin-bottom: 0.75rem;
+    position: relative;
+  }
+  .score-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--paper); line-height: 1;
+  }
+  .score-pct {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.55rem; color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  .score-circle-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--paper-aged);
+  }
+
+  /* Loading state */
+  .loading-overlay {
+    display: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    padding: 3rem; gap: 1.5rem;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+  }
+  .loading-overlay.visible { display: flex; }
+  .loader {
+    width: 48px; height: 48px;
+    border: 2px solid var(--border);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.1em;
+    color: var(--paper-aged); text-align: center;
+  }
+  .loading-step {
+    font-size: 0.6rem; color: var(--gold);
+    letter-spacing: 0.15em; text-transform: uppercase;
+  }
+
+  /* MARCO LEGAL */
+  #marco { background: var(--paper-warm); }
+  .legal-grid {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 3rem;
+    align-items: start;
+  }
+  .legal-sidebar {
+    position: sticky; top: 80px;
+  }
+  .legal-card {
+    background: var(--ink);
+    border: 1px solid var(--border-strong);
+    padding: 1.5rem; border-radius: var(--radius);
+    margin-bottom: 1rem;
+  }
+  .legal-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem; color: var(--gold);
+    letter-spacing: 0.1em; margin-bottom: 0.3rem;
+  }
+  .legal-title { font-family: 'Playfair Display', serif; color: var(--paper); font-size: 0.95rem; font-weight: 600; }
+  .legal-content { }
+  .legal-block {
+    border-bottom: 1px solid var(--border); padding-bottom: 2rem; margin-bottom: 2rem;
+  }
+  .legal-block:last-child { border-bottom: none; }
+  .legal-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--ink); margin-bottom: 0.75rem;
+  }
+  .legal-block p { font-size: 0.92rem; color: var(--ink-light); font-family: 'Spectral', serif; font-weight: 300; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .footer-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--paper-aged);
+    margin-bottom: 1.5rem;
+  }
+  .footer-disclaimer {
+    font-family: 'Spectral', serif; font-size: 0.8rem;
+    color: rgba(255,255,255,0.3); max-width: 500px; margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* Utility */
+  .divider {
+    width: 48px; height: 2px;
+    background: var(--gold);
+    margin: 1.5rem 0;
+  }
+  .text-gold { color: var(--gold); }
+  .mt-sm { margin-top: 0.5rem; }
+  .tags-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border: 1px solid var(--border-strong);
+    color: var(--paper-aged); border-radius: 100px;
+  }
+
+  @media (max-width: 700px) {
+    .upload-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+    nav { display: none; }
+    .legal-grid { grid-template-columns: 1fr; }
+    .legal-sidebar { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">FS</div>
+      ForenScript
+    </a>
+    <nav>
+      <a href="#fundamentos">Fundamentos</a>
+      <a href="#elementos">Elementos</a>
+      <a href="#proceso">Metodología</a>
+      <a href="#marco">Marco Legal</a>
+      <a href="#cotejo" class="nav-cta">Análisis de Cotejo</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-decor">ANÁLISIS·GRAFOLÓGICO·FORENSE·DOCUMENTOLOGÍA·COTEJO·INDUBITADO·DUBITADO·PERITAJE·CALIGRAFÍA·RASGOS·PRESIÓN·INCLINACIÓN·VELOCIDAD·TRAZO·FIRMA·RUBRICA·EVIDENCIA·CRIMINALÍSTICA·LABORATORIO·PERICIAL·DOCUMENTO·AUTENTICIDAD·FALSIFICACIÓN·ALTERACIÓN·SECUENCIA·LÍNEA BASE·ZONA MEDIA·MAYÚSCULAS·MINÚSCULAS·ÓVALOS·PALOS·HAMPAS·JAMBAS·INTERLETRADO·INTERLÍNEA·MÁRGENES·RITMO·PRESIÓN·VELOCIDAD·COHESIÓN·CONTINUIDAD·ANCHO·PENDIENTE·ÁNGULO·PROPORCIONES·TAMAÑO·FORMA·DIRECCIÓN·ORDEN
+  </div>
+  <div class="hero-inner">
+    <div class="hero-tag">Documentología Forense</div>
+    <h1>La ciencia que <em>descifra</em> la escritura como evidencia</h1>
+    <p class="hero-subtitle">Plataforma educativa especializada en documentología y grafología forense, con herramienta integrada de cotejo grafoscópico asistido por inteligencia artificial.</p>
+    <div class="hero-actions">
+      <a href="#cotejo" class="btn-primary">→ Realizar Cotejo</a>
+      <a href="#fundamentos" class="btn-secondary">Explorar Fundamentos</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Variables grafológicas</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">IA</div>
+        <div class="stat-label">Análisis asistido</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">PDF</div>
+        <div class="stat-label">Informe exportable</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNDAMENTOS -->
+<section id="fundamentos">
+  <div class="section-inner">
+    <div class="section-tag">Base teórica</div>
+    <h2 style="color:var(--paper);">Fundamentos de la Disciplina</h2>
+    <p class="section-lead">La documentología forense integra principios científicos, jurídicos y técnicos para el examen objetivo de documentos cuestionados.</p>
+    <div class="concepts-grid">
+      <div class="concept-card">
+        <span class="concept-num">01 — DEFINICIÓN</span>
+        <div class="concept-title">Documentología Forense</div>
+        <p class="concept-text">Ciencia auxiliar del Derecho que estudia, analiza y dictamina sobre la autenticidad, falsedad o alteración de documentos, mediante métodos científicos aplicables ante la administración de justicia.</p>
+      </div>
+      <div class="concept-card">
+        <span class="concept-num">02 — GRAFOLOGÍA</span>
+        <div class="concept-title">Grafología Forense</div>
+        <p class="concept-text">Rama especializada que examina los aspectos morfológicos, dinámicos y topográficos de la escritura manuscrita para determinar la identidad del ejecutor y detectar falsificaciones o alteraciones.</p>
+      </div>
+      <div class="concept-card">
+        <span class="concept-num">03 — GRAFOSCOPÍA</span>
+        <div class="concept-title">Grafoscopía y Cotejo</div>
+        <p class="concept-text">Técnica de confrontación sistemática entre el documento dubitado (de autoría cuestionada) y los documentos indubitados (de autoría cierta), a través del análisis de elementos gráficos comparables.</p>
+      </div>
+      <div class="concept-card">
+        <span class="concept-num">04 — PRINCIPIOS</span>
+        <div class="concept-title">Principios Rectores</div>
+        <p class="concept-text">Unicidad de la escritura (cada individuo escribe de forma única), constancia relativa (los rasgos son reproducibles), espontaneidad (la escritura habitual es difícil de falsificar conscientemente) e individualidad del trazo.</p>
+      </div>
+      <div class="concept-card">
+        <span class="concept-num">05 — PERITAJE</span>
+        <div class="concept-title">Dictamen Pericial</div>
+        <p class="concept-text">Documento técnico-científico emitido por el experto, en el que se concluye con base en el análisis comparativo si los escritos son de autoría común, distinta, o si no es posible determinarlo con los elementos disponibles.</p>
+      </div>
+      <div class="concept-card">
+        <span class="concept-num">06 — EVIDENCIA</span>
+        <div class="concept-title">Valor Probatorio</div>
+        <p class="concept-text">El dictamen grafológico forense constituye prueba pericial ante los tribunales, debiendo cumplir con los estándares de la ciencia forense: objetividad, reproducibilidad y fundamentación técnica sólida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ELEMENTOS GRAFOLÓGICOS -->
+<section id="elementos">
+  <div class="section-inner">
+    <div class="section-tag">Análisis técnico</div>
+    <h2>Variables Grafológicas Analizadas</h2>
+    <p class="section-lead">El cotejo grafoscópico examina sistemáticamente múltiples variables de la escritura para establecer correspondencias o divergencias entre muestras.</p>
+    <div class="elements-list">
+      <div class="element-item">
+        <div class="element-icon">⌒</div>
+        <div class="element-name">Presión del Trazo</div>
+        <p class="element-desc">Fuerza con que el instrumento escriptor contacta el soporte. Distingue entre presión intensa, normal y débil; es difícil de simular.</p>
+      </div>
+      <div class="element-item">
+        <div class="element-icon">∠</div>
+        <div class="element-name">Inclinación de la Escritura</div>
+        <p class="element-desc">Ángulo formado por los rasgos verticales con la línea base. Puede ser dextrogira, levogira o vertical; tiende a ser constante en cada individuo.</p>
+      </div>
+      <div class="element-item">
+        <div class="element-icon">≋</div>
+        <div class="element-name">Velocidad de Ejecución</div>
+        <p class="element-desc">Rapidez con que se ejecuta la escritura, evidenciada por la fluidez del trazo, presencia de finales espontáneos y enlaces entre letras.</p>
+      </div>
+      <div class="element-item">
+        <div class="element-icon">○</div>
+        <div class="element-name">Forma de los Óvalos</div>
+        <p class="element-desc">Morfología de las letras circulares (a, o, d, g). Su apertura, cierre, dirección de inicio y punto de unión son altamente individualizadores.</p>
+      </div>
+      <div class="element-item">
+        <div class="element-icon">↕</div>
+        <div class="element-name">Proporciones y Zonas</div>
+        <p class="element-desc">Relación entre la zona media, superior (hampas) e inferior (jambas) de la escritura. La distribución proporcional es característica del ejecutor.</p>
+      </div>
+      <div class="element-item">
+        <div class="element-icon">∽</div>
+        <div class="element-name">Cohesión y Ligados</div>
+        <p class="element-desc">Modo en que se unen las letras: escritura ligada, semiligada o desligada; tipo de enlace (guirnalda, arcada, ángulo, filiforme).</p>
+      </div>
+      <div class="element-item">
+        <div class="element-icon">—</div>
+        <div class="element-name">Dirección de Renglones</div>
+        <p class="element-desc">Trayectoria de la línea de escritura: ascendente, descendente, horizontal u ondulada; revela constantes del ejecutor.</p>
+      </div>
+      <div class="element-item">
+        <div class="element-icon">↔</div>
+        <div class="element-name">Interletrado e Interlineal</div>
+        <p class="element-desc">Espacios entre letras y entre líneas de escritura. Configuran el orden espacial del documento y son regulares en cada sujeto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div class="section-inner">
+    <div class="section-tag">Metodología pericial</div>
+    <h2>Proceso de Cotejo Grafoscópico</h2>
+    <p class="section-lead">El análisis comparativo sigue un protocolo científico estandarizado para garantizar la objetividad y reproducibilidad de los resultados.</p>
+    <div class="divider"></div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Recepción de Muestras</div>
+        <p class="step-desc">Identificación y preservación del documento dubitado e indubitados. Registro de condiciones de obtención.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Examen Individual</div>
+        <p class="step-desc">Análisis morfológico y dinámico de cada muestra por separado, sin comparación previa.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-title">Cotejo Comparativo</div>
+        <p class="step-desc">Confrontación sistemática de variables grafológicas entre el dubitado y los indubitados.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Evaluación de Coincidencias</div>
+        <p class="step-desc">Cuantificación y ponderación de concordancias y discordancias en cada variable analizada.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">05</div>
+        <div class="step-title">Dictamen Pericial</div>
+        <p class="step-desc">Conclusión fundamentada: autoría común, autoría distinta, o no determinado. Elaboración del informe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COTEJO TOOL -->
+<section id="cotejo">
+  <div class="section-inner">
+    <div class="section-tag">Software de análisis</div>
+    <h2>Herramienta de Cotejo Grafoscópico</h2>
+    <p class="section-lead">Cargue las imágenes del documento dubitado y el indubitado para obtener un análisis comparativo asistido por inteligencia artificial.</p>
+
+    <div class="cotejo-tool">
+      <div class="tool-header">
+        <div class="tool-title">
+          ◈ Sistema de Análisis Grafológico — v2.1
+        </div>
+        <span class="tool-badge">IA Activada</span>
+      </div>
+      <div class="tool-body">
+
+        <!-- Upload areas -->
+        <div class="upload-grid">
+          <!-- Dubitada -->
+          <div>
+            <div class="upload-zone" id="zone-dub" onclick="document.getElementById('input-dub').click()">
+              <input type="file" id="input-dub" accept="image/*,.pdf" style="display:none">
+              <div class="zone-icon" id="icon-dub">📄</div>
+              <div class="zone-label dubitada" id="label-dub">Documento Dubitado</div>
+              <p class="zone-type" id="type-dub">Escritura de autoría cuestionada</p>
+              <p class="zone-hint" id="hint-dub">JPG · PNG · PDF — Arrastre o haga clic</p>
+              <img class="zone-preview" id="preview-dub" alt="Previsualización documento dubitado">
+              <span class="zone-filename" id="fname-dub"></span>
+            </div>
+          </div>
+          <!-- Indubitada -->
+          <div>
+            <div class="upload-zone" id="zone-ind" onclick="document.getElementById('input-ind').click()">
+              <input type="file" id="input-ind" accept="image/*,.pdf" style="display:none">
+              <div class="zone-icon" id="icon-ind">📋</div>
+              <div class="zone-label indubitada" id="label-ind">Documento Indubitado</div>
+              <p class="zone-type" id="type-ind">Escritura de autoría cierta</p>
+              <p class="zone-hint" id="hint-ind">JPG · PNG · PDF — Arrastre o haga clic</p>
+              <img class="zone-preview" id="preview-ind" alt="Previsualización documento indubitado">
+              <span class="zone-filename" id="fname-ind"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Options -->
+        <div class="cotejo-options">
+          <div class="option-group">
+            <span class="option-label">Variables a analizar</span>
+            <div class="checkbox-list">
+              <label class="check-item"><input type="checkbox" id="opt-presion" checked><span>Presión del trazo</span></label>
+              <label class="check-item"><input type="checkbox" id="opt-inclinacion" checked><span>Inclinación y dirección</span></label>
+              <label class="check-item"><input type="checkbox" id="opt-forma" checked><span>Forma de letras y óvalos</span></label>
+              <label class="check-item"><input type="checkbox" id="opt-proporciones" checked><span>Proporciones y zonas</span></label>
+            </div>
+          </div>
+          <div class="option-group">
+            <span class="option-label">Parámetros adicionales</span>
+            <div class="checkbox-list">
+              <label class="check-item"><input type="checkbox" id="opt-cohesion" checked><span>Cohesión y ligados</span></label>
+              <label class="check-item"><input type="checkbox" id="opt-velocidad" checked><span>Velocidad de ejecución</span></label>
+              <label class="check-item"><input type="checkbox" id="opt-espaciado" checked><span>Espaciado e interlineal</span></label>
+              <label class="check-item"><input type="checkbox" id="opt-firma"><span>Análisis de firma/rúbrica</span></label>
+            </div>
+          </div>
+          <div class="option-group">
+            <span class="option-label">Nivel de análisis</span>
+            <select class="cotejo-select" id="nivel-analisis">
+              <option value="basico">Básico — Resumen ejecutivo</option>
+              <option value="intermedio" selected>Intermedio — Análisis estándar</option>
+              <option value="avanzado">Avanzado — Pericial completo</option>
+            </select>
+            <div style="margin-top:0.75rem;">
+              <span class="option-label">Tipo de documento</span>
+              <select class="cotejo-select" id="tipo-doc">
+                <option value="manuscrito">Escritura manuscrita general</option>
+                <option value="firma">Firma / Rúbrica</option>
+                <option value="mixto">Texto + Firma</option>
+                <option value="numerico">Escritura numérica</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analyze button -->
+        <button class="analyze-btn" id="btn-analizar" disabled onclick="iniciarAnalisis()">
+          ◈ Iniciar Análisis Grafoscópico
+        </button>
+
+        <!-- Loading -->
+        <div class="loading-overlay" id="loading-panel">
+          <div class="loader"></div>
+          <div class="loading-text">
+            <div class="loading-step" id="loading-step">Procesando imágenes...</div>
+            <div style="margin-top:0.4rem; font-size:0.6rem; color:rgba(255,255,255,0.3);">El análisis puede tardar 15-30 segundos</div>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="results-panel" id="results-panel">
+          <div class="results-header">
+            <span class="results-title">◈ Resultado del Análisis Grafoscópico</span>
+            <span class="verdict-badge" id="verdict-badge">—</span>
+          </div>
+          <div class="results-body">
+
+            <div class="overall-score">
+              <div class="score-circle">
+                <span class="score-big" id="score-big">—</span>
+                <span class="score-pct">ÍNDICE</span>
+              </div>
+              <div class="score-circle-label">Índice de Correspondencia Grafológica</div>
+            </div>
+
+            <div class="result-section">
+              <div class="result-section-title">Análisis por variables</div>
+              <div id="scores-container"></div>
+            </div>
+
+            <div class="result-section">
+              <div class="result-section-title">Análisis narrativo forense</div>
+              <div class="narrative-text" id="narrative-text"></div>
+              <div class="highlight-text" id="highlight-text"></div>
+            </div>
+
+            <div class="result-section">
+              <div class="result-section-title">Conclusión pericial</div>
+              <div class="narrative-text" id="conclusion-text"></div>
+              <div class="tags-row" id="tags-row"></div>
+            </div>
+
+            <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+              <p style="font-family:'IBM Plex Mono',monospace; font-size:0.58rem; color:rgba(255,255,255,0.25); line-height:1.8; letter-spacing:0.03em;">
+                ⚠ AVISO LEGAL: Este análisis es generado por inteligencia artificial con fines educativos e ilustrativos. No constituye un dictamen pericial oficial ni tiene valor probatorio en procesos judiciales. Para actuaciones legales, consulte a un perito documentólogo certificado.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARCO LEGAL -->
+<section id="marco">
+  <div class="section-inner">
+    <div class="section-tag">Normatividad</div>
+    <h2>Marco Legal y Procesal</h2>
+    <p class="section-lead">El peritaje grafológico forense se enmarca en disposiciones procesales específicas que regulan su admisibilidad y valor probatorio.</p>
+    <div class="legal-grid">
+      <div class="legal-sidebar">
+        <div class="legal-card">
+          <div class="legal-num">Art. 226 — CPP</div>
+          <div class="legal-title">Prueba Pericial</div>
+        </div>
+        <div class="legal-card">
+          <div class="legal-num">Art. 252 — CPC</div>
+          <div class="legal-title">Documentos Privados</div>
+        </div>
+        <div class="legal-card">
+          <div class="legal-num">Art. 243 — CGP</div>
+          <div class="legal-title">Documentos Autenticados</div>
+        </div>
+        <div class="legal-card">
+          <div class="legal-num">ISO/IEC 17025</div>
+          <div class="legal-title">Competencia de Laboratorios</div>
+        </div>
+      </div>
+      <div class="legal-content">
+        <div class="legal-block">
+          <h3>El Perito Grafólogo Forense</h3>
+          <p>El documentólogo forense es un profesional especializado en el examen científico de documentos. Debe poseer formación técnica acreditada, ser designado por la autoridad competente y actuar con imparcialidad científica. Sus conclusiones se expresan en términos de certeza, probabilidad o imposibilidad.</p>
+        </div>
+        <div class="legal-block">
+          <h3>Cadena de Custodia Documental</h3>
+          <p>Los documentos dubitados deben someterse a rigurosos protocolos de cadena de custodia desde su recolección hasta su presentación en juicio. Cualquier alteración o contaminación puede invalidar el dictamen pericial. El embalaje, etiquetado y registro de condiciones son fundamentales para preservar la integridad de la prueba.</p>
+        </div>
+        <div class="legal-block">
+          <h3>Estándares de Certeza en las Conclusiones</h3>
+          <p>Las conclusiones grafológicas se expresan en una escala que va desde "identificación positiva" (certeza de autoría común) hasta "exclusión" (certeza de autoría distinta), pasando por grados intermedios: "probable", "posiblemente" y "no concluyente". Esta escala garantiza la honestidad científica del peritaje.</p>
+        </div>
+        <div class="legal-block">
+          <h3>Falsificación Documental y Tipos</h3>
+          <p>La falsificación puede ser material (alteración física del documento: añadidos, borraduras, sustituciones) o ideológica (contenido falso en documento auténtico). La grafología forense identifica principalmente la falsificación de firmas: por imitación servil, por calco, por construcción o por transposición fotomecánica.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ForenScript</div>
+  <div class="footer-sub">Documentología & Grafología Forense</div>
+  <p class="footer-disclaimer">Plataforma educativa. El contenido y las herramientas aquí presentadas tienen exclusivamente propósito pedagógico. No reemplaza la consulta con peritos documentólogos certificados ni constituye asesoría legal o pericial.</p>
+</footer>
+
+<script>
+// ===================== FILE UPLOAD LOGIC =====================
+let imgDub = null, imgInd = null;
+let b64Dub = null, b64Ind = null;
+let mimeTypeDub = 'image/jpeg', mimeTypeInd = 'image/jpeg';
+
+function setupZone(inputId, zoneId, previewId, fnameId, iconId, typeId, hintId, side) {
+  const input = document.getElementById(inputId);
+  const zone = document.getElementById(zoneId);
+
+  input.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (file) loadFile(file, previewId, fnameId, zoneId, iconId, typeId, hintId, side);
+  });
+
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault(); zone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) loadFile(file, previewId, fnameId, zoneId, iconId, typeId, hintId, side);
+  });
+}
+
+function loadFile(file, previewId, fnameId, zoneId, iconId, typeId, hintId, side) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    const result = e.target.result;
+    const preview = document.getElementById(previewId);
+    const fname = document.getElementById(fnameId);
+    const zone = document.getElementById(zoneId);
+    const icon = document.getElementById(iconId);
+    const typEl = document.getElementById(typeId);
+    const hint = document.getElementById(hintId);
+
+    const raw = result.split(',')[1];
+    const mime = file.type || 'image/jpeg';
+
+    if (file.type.startsWith('image/')) {
+      preview.src = result;
+      preview.classList.add('visible');
+      icon.style.display = 'none';
+      typEl.style.display = 'none';
+      hint.style.display = 'none';
+    } else {
+      icon.textContent = '📄';
+      typEl.textContent = 'PDF cargado';
+    }
+
+    fname.textContent = '✓ ' + file.name;
+    fname.classList.add('visible');
+    zone.classList.add('has-image');
+
+    if (side === 'dub') { b64Dub = raw; mimeTypeDub = mime; imgDub = file; }
+    else { b64Ind = raw; mimeTypeInd = mime; imgInd = file; }
+
+    checkReady();
+  };
+  reader.readAsDataURL(file);
+}
+
+function checkReady() {
+  const btn = document.getElementById('btn-analizar');
+  btn.disabled = !(b64Dub && b64Ind);
+}
+
+setupZone('input-dub', 'zone-dub', 'preview-dub', 'fname-dub', 'icon-dub', 'type-dub', 'hint-dub', 'dub');
+setupZone('input-ind', 'zone-ind', 'preview-ind', 'fname-ind', 'icon-ind', 'type-ind', 'hint-ind', 'ind');
+
+// ===================== OPTIONS =====================
+function getOptions() {
+  const checks = ['opt-presion','opt-inclinacion','opt-forma','opt-proporciones','opt-cohesion','opt-velocidad','opt-espaciado','opt-firma'];
+  const labels = ['Presión del trazo','Inclinación y dirección','Forma de letras y óvalos','Proporciones y zonas','Cohesión y ligados','Velocidad de ejecución','Espaciado e interlineal','Análisis de firma/rúbrica'];
+  const vars = checks.filter(id => document.getElementById(id).checked).map((id,i) => labels[checks.indexOf(id)]);
+  return {
+    variables: vars,
+    nivel: document.getElementById('nivel-analisis').value,
+    tipo: document.getElementById('tipo-doc').value
+  };
+}
+
+// ===================== ANALYSIS =====================
+const loadingSteps = [
+  'Procesando imágenes forenses...',
+  'Extrayendo características grafológicas...',
+  'Analizando variables morfológicas...',
+  'Realizando cotejo comparativo...',
+  'Calculando índice de correspondencia...',
+  'Generando dictamen pericial...'
+];
+
+async function iniciarAnalisis() {
+  const opts = getOptions();
+  const btn = document.getElementById('btn-analizar');
+  btn.disabled = true;
+
+  document.getElementById('results-panel').classList.remove('visible');
+  const loading = document.getElementById('loading-panel');
+  loading.classList.add('visible');
+
+  let stepIdx = 0;
+  const stepEl = document.getElementById('loading-step');
+  const stepInterval = setInterval(() => {
+    stepEl.textContent = loadingSteps[stepIdx % loadingSteps.length];
+    stepIdx++;
+  }, 2500);
+
+  const nivelMap = { basico: 'básico (resumen ejecutivo)', intermedio: 'intermedio (análisis estándar pericial)', avanzado: 'avanzado (dictamen pericial completo)' };
+  const tipoMap = { manuscrito: 'escritura manuscrita general', firma: 'firma/rúbrica', mixto: 'texto y firma combinados', numerico: 'escritura numérica' };
+
+  const prompt = `Eres un perito documentólogo forense experto en grafología y grafoscopía. Vas a realizar un cotejo grafoscópico entre dos documentos: el DUBITADO (autoría cuestionada) y el INDUBITADO (autoría cierta).
+
+Nivel de análisis solicitado: ${nivelMap[opts.nivel]}
+Tipo de documento: ${tipoMap[opts.tipo]}
+Variables a analizar: ${opts.variables.join(', ')}
+
+Analiza AMBAS imágenes que se te proporcionan con criterio forense riguroso. Proporciona tu respuesta ÚNICAMENTE como un objeto JSON válido, sin texto adicional, sin explicaciones fuera del JSON, sin backticks. El JSON debe tener esta estructura exacta:
+
+{
+  "indice_correspondencia": <número entero 0-100>,
+  "veredicto": <"AUTORÍA COMÚN PROBABLE" | "AUTORÍA COMÚN POSIBLE" | "NO CONCLUYENTE" | "PROBABLE AUTORÍA DISTINTA" | "AUTORÍA DISTINTA">,
+  "tipo_veredicto": <"positivo" | "probable" | "negativo">,
+  "variables": [
+    { "nombre": "nombre de la variable", "coincidencia": <0-100>, "observacion": "breve observación técnica de 1 línea" }
+  ],
+  "analisis_narrativo": "Párrafo de 3-5 oraciones describiendo el análisis grafoscópico comparativo en términos técnicos forenses.",
+  "hallazgo_destacado": "Observación técnica más relevante del cotejo en 1-2 oraciones.",
+  "conclusion": "Conclusión pericial en 2-3 oraciones usando lenguaje forense formal.",
+  "tags": ["etiqueta1", "etiqueta2", "etiqueta3"]
+}
+
+Basa tu análisis en los patrones gráficos reales que observes en las imágenes. Si las imágenes muestran escrituras con características similares, indícalo. Si son distintas, indícalo también. Sé técnico y preciso.`;
+
+  const messages = [
+    {
+      role: "user",
+      content: [
+        { type: "image", source: { type: "base64", media_type: mimeTypeDub, data: b64Dub } },
+        { type: "image", source: { type: "base64", media_type: mimeTypeInd, data: b64Ind } },
+        { type: "text", text: prompt }
+      ]
+    }
+  ];
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1500,
+        messages
+      })
+    });
+
+    clearInterval(stepInterval);
+    loading.classList.remove('visible');
+
+    const data = await response.json();
+    const rawText = data.content.map(i => i.text || '').join('');
+    const clean = rawText.replace(/```json|```/g, '').trim();
+    const result = JSON.parse(clean);
+
+    renderResults(result);
+  } catch (err) {
+    clearInterval(stepInterval);
+    loading.classList.remove('visible');
+    console.error(err);
+    renderError();
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderResults(r) {
+  const panel = document.getElementById('results-panel');
+  panel.classList.add('visible');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  document.getElementById('score-big').textContent = r.indice_correspondencia + '%';
+  
+  const circle = document.querySelector('.score-circle');
+  const idx = r.indice_correspondencia;
+  if (idx >= 70) circle.style.borderColor = 'var(--teal-light)';
+  else if (idx >= 40) circle.style.borderColor = 'var(--gold)';
+  else circle.style.borderColor = 'var(--crimson-light)';
+
+  const badge = document.getElementById('verdict-badge');
+  badge.textContent = r.veredicto;
+  badge.className = 'verdict-badge verdict-' + (r.tipo_veredicto || 'probable');
+
+  const scoresContainer = document.getElementById('scores-container');
+  scoresContainer.innerHTML = '';
+  (r.variables || []).forEach(v => {
+    const color = v.coincidencia >= 70 ? '#2d7a7a' : v.coincidencia >= 40 ? 'var(--gold)' : 'var(--crimson-light)';
+    scoresContainer.innerHTML += `
+      <div class="score-row">
+        <span class="score-name">${v.nombre}</span>
+        <div class="score-bar-track">
+          <div class="score-bar-fill" style="width:${v.coincidencia}%;background:${color};"></div>
+        </div>
+        <span class="score-val">${v.coincidencia}%</span>
+      </div>
+      <div style="margin: -2px 0 10px 0; padding-left: 160px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;color:rgba(255,255,255,0.25);">${v.observacion || ''}</span>
+      </div>
+    `;
+  });
+
+  document.getElementById('narrative-text').textContent = r.analisis_narrativo || '';
+  document.getElementById('highlight-text').textContent = r.hallazgo_destacado || '';
+  document.getElementById('conclusion-text').textContent = r.conclusion || '';
+
+  const tagsRow = document.getElementById('tags-row');
+  tagsRow.innerHTML = '';
+  (r.tags || []).forEach(t => {
+    tagsRow.innerHTML += `<span class="tag">${t}</span>`;
+  });
+}
+
+function renderError() {
+  const panel = document.getElementById('results-panel');
+  panel.classList.add('visible');
+  panel.innerHTML = `
+    <div class="results-header">
+      <span class="results-title">Error en el análisis</span>
+    </div>
+    <div class="results-body">
+      <p class="narrative-text">No fue posible completar el análisis. Verifique que las imágenes sean legibles y vuelva a intentarlo. Si el problema persiste, compruebe su conexión y que el servicio de IA esté disponible.</p>
+    </div>
+  `;
+}
+</script>
+</body>
+</html>
